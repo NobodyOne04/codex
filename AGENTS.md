@@ -15,7 +15,8 @@
 - In other repos, documentation changes are allowed only in a `--worktree` session and
   only in `*.md` files or under `docs/` (`docs-writer` skill).
 - Pick the skill for the job: `code-review`, `adr-critique`, `root-cause`,
-  `security-audit`, `docs-writer`, `git-flow`, `claude-bridge` (`.agents/skills/`).
+  `security-audit`, `docs-writer`, `git-flow`, `claude-bridge`, `roundtable-setup`
+  (`.agents/skills/`).
 - Always follow `codex-context`, in every repo: create `AGENTS.md` if missing, keep it true,
   and list unfinished work under `## Pending for Codex` before you stop.
 - Format each finding on one line as `[P1] file:line: problem (why it matters)` (or P2/P3).
