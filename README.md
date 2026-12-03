@@ -31,6 +31,7 @@ Codex loads whatever branch is checked out here, so keep the repo on `main`.
 | `docs-writer` | docs in its own worktree; Claude commits them |
 | `git-flow` | branch/commit/PR flow, only in this repo |
 | `claude-bridge` | ask Claude for a read-only second opinion |
+| `roundtable-setup` | check roundtable's models and who may ask whom; propose edits, Claude applies |
 
 ## Use the bridge
 
