@@ -1,7 +1,9 @@
 # Codex role instructions
 
 - This repo (`~/projects/codex`) is the only repo where you may use the full Git flow.
-  In every other repo, Git is read-only: do not change branches, index, or history; Claude
+  In every other repo, Git is read-only: do not change branches, index, or history; the active writer (Claude, or agy once the
+  owner has handed it a task and its merge guard is installed and verified; ADR 0012 in
+  ~/projects/claude)
   writes and commits there.
 - Never commit, push, or merge to `main`, except the initial push when creating this new
   repo. Only the owner merges PRs.
@@ -14,9 +16,14 @@
   `git-flow` skill.
 - In other repos, documentation changes are allowed only in a `--worktree` session and
   only in `*.md` files or under `docs/` (`docs-writer` skill).
+- In these skills, "Claude" means the active writer: Claude, or agy once the owner has
+  handed it a task and its merge guard is verified (ADR 0012 in ~/projects/claude). Its
+  checkpoint calls (review, ADR critique, root cause, security audit, docs) get the same
+  answers, and findings go back to whichever of them called you. This covers writer duties
+  only: `claude-bridge` still consults Claude Code itself (`claude -p`).
 - Pick the skill for the job: `code-review`, `adr-critique`, `root-cause`,
   `security-audit`, `docs-writer`, `git-flow`, `claude-bridge`, `roundtable-setup`
-  (`.agents/skills/`).
+  (`skills/`).
 - Always follow `codex-context`, in every repo: create `AGENTS.md` if missing, keep it true,
   and list unfinished work under `## Pending for Codex` before you stop.
 - Format each finding on one line as `[P1] file:line: problem (why it matters)` (or P2/P3).
