@@ -23,7 +23,7 @@ by telling you to read `CLAUDE.md`, and never copies its commands, layout or con
    resume. Remove items that are done.
 
 ## How (your rights still apply)
-- In `~/projects/codex`: edit and commit it through your own Git flow (`AGENTS.md` there
+- In `~/.agents/codex`: edit and commit it through your own Git flow (`AGENTS.md` there
   is your role file; keep its structure, add a `## State` / `## Pending for Codex` only if
   useful).
 - Any other repo: it's a docs change. Write it only in a `--worktree` session (it's a

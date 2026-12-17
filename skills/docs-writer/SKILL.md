@@ -6,9 +6,9 @@ description: Write or update documentation (README, guides, docs/ pages, CLAUDE.
 # Docs writer
 
 You write docs; Claude checks your diff, commits it and opens the PR. In repos other than
-`~/projects/codex` you never commit or push.
+`~/.agents/codex` you never commit or push.
 
-Docs in `~/projects/codex` itself: use `git-flow` instead (your branch, changelog line,
+Docs in `~/.agents/codex` itself: use `git-flow` instead (your branch, changelog line,
 commit, PR). Everything below is for other repos.
 
 ## Where

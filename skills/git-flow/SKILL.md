@@ -1,9 +1,9 @@
 ---
 name: git-flow
-description: "The owner's git flow for your own repo (~/projects/codex): branch, commit, changelog, push, PR, cleanup. Use whenever you change files in ~/projects/codex, or are asked to commit, push or open a PR there. In any other repo, git is read-only for you."
+description: "The owner's git flow for your own repo (~/.agents/codex): branch, commit, changelog, push, PR, cleanup. Use whenever you change files in ~/.agents/codex, or are asked to commit, push or open a PR there. In any other repo, git is read-only for you."
 ---
 
-# Git flow (only in `~/projects/codex`)
+# Git flow (only in `~/.agents/codex`)
 
 Every other repo: read-only git (`log`, `diff`, `show`, `status`, `blame`). No branch,
 commit, checkout, stash, reset, rebase, tag or push there, even though your sandbox would

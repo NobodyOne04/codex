@@ -5,7 +5,7 @@ description: "Check the owner's roundtable setup read-only (roundtable seats Cla
 
 # Roundtable setup (read-only)
 
-Decision: ADR 0010 in the owner's `~/projects/claude` repo. The rules are in roundtable's
+Decision: ADR 0010 in the owner's `~/.agents/claude` repo. The rules are in roundtable's
 README, section "Setting up the table" (`~/projects/roundtable/README.md`): read it first and
 follow it over this skill. If the section is missing, say so and stop: that checkout predates
 it.
