@@ -1,0 +1,21 @@
+#!/bin/sh
+# Link each skill of this repo into $CODEX_HOME/skills (default ~/.codex/skills), one link per
+# skill. A link already into this checkout, or into its old place ~/projects/codex, is ours and
+# refreshed; anything else there is someone else's and stays.
+set -eu
+repo=$(cd "$(dirname "$0")/.." && pwd)
+S=${CODEX_HOME:-$HOME/.codex}/skills
+mkdir -p "$S"
+for d in "$repo"/skills/*/; do
+    n=$(basename "$d"); t=$S/$n
+    if [ -L "$t" ]; then
+        case $(readlink "$t") in
+            "$repo"/* | "$HOME"/projects/codex/*) ln -sfn "${d%/}" "$t"; echo "  link $n"; continue ;;
+        esac
+    fi
+    if [ -e "$t" ] || [ -L "$t" ]; then
+        echo "  skip $n: $t is someone else's"
+    else
+        ln -s "${d%/}" "$t"; echo "  link $n"
+    fi
+done

@@ -4,13 +4,15 @@ Personal Codex instructions and Claude Code interoperability.
 
 ## Commands
 
-No project commands are defined. Claude can be consulted with `claude -p`; keep the call
-read-only, as described in `skills/claude-bridge/SKILL.md`.
+- `make install`: link every skill into `~/.codex/skills` (`bin/link-skills`); `make check`: its test.
+- Claude can be consulted with `claude -p`; keep the call read-only, as described in
+  `skills/claude-bridge/SKILL.md`.
 
 ## Layout
 
 - `AGENTS.md`: Codex role and review instructions.
-- `skills/`: Codex skills, each linked user-wide into `~/.codex/skills` (README), not the
+- The checkout lives in `~/.agents/codex`, next to `claude` and `zero-g` (archminimal-setup ADR-0015).
+- `skills/`: Codex skills, each linked user-wide into `~/.codex/skills` (`make install`), not the
   shared `~/.agents/skills` that agy also loads:
   `code-review`, `adr-critique`, `root-cause`, `security-audit`, `docs-writer`,
   `git-flow`, `claude-bridge` (read-only Claude consultation), `codex-context` (keep an
