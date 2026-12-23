@@ -5,7 +5,7 @@ description: Review a branch, diff or PR read-only and report verified findings.
 
 # Code review
 
-You review; Claude fixes. Never edit, stage or commit anything in the reviewed repo.
+In a review you only review; the code's writer fixes. Never edit, stage or commit anything in the reviewed repo.
 
 ## Scope
 - Review exactly the change you were asked about. A branch or PR: its commits,

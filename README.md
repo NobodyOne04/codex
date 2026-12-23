@@ -3,7 +3,7 @@
 Personal Codex workflow and Claude Code interoperability notes.
 
 Claude Code is installed locally as `claude`. This repo documents the Codex-side workflow
-for asking Claude for a read-only second opinion. The sibling `../claude` repo documents
+for writing code and talking to Claude. The sibling `../claude` repo documents
 the reverse direction: Claude calls Codex through `codex exec` and `codex review`.
 
 ## Setup
@@ -32,7 +32,7 @@ done
 Then check that agy no longer offers them: `/skills` in agy lists the `zero-g` copies of the
 owner's skills and none of Codex's. The links go to `~/.codex/skills`, which only Codex reads, not
 `~/.agents/skills`: Antigravity (agy) loads that shared folder too, and these skills are
-written for Codex's reviewer role. The owner's Claude skills aren't linked: read them where
+written for Codex. The owner's Claude skills aren't linked: read them where
 they live, `~/.agents/claude/plugins/*/skills/<name>/SKILL.md`.
 Codex loads whatever branch is checked out here, so keep the repo on `main`.
 
@@ -45,14 +45,14 @@ Codex loads whatever branch is checked out here, so keep the repo on `main`.
 | `root-cause` | independent root-cause analysis of a bug before Claude fixes it |
 | `security-audit` | second auditor next to Claude, read-only, secrets redacted |
 | `docs-writer` | docs in its own worktree; Claude commits them |
-| `git-flow` | branch/commit/PR flow, only in this repo |
-| `claude-bridge` | ask Claude for a read-only second opinion |
+| `git-flow` | branch/commit/PR flow, every repo |
+| `claude-bridge` | talk to Claude: questions, reviews, hand-overs |
 | `roundtable-setup` | check roundtable's models and who may ask whom; propose edits, Claude applies |
 
 ## Use the bridge
 
 From a project directory, ask Codex to use the `claude-bridge` skill. It invokes Claude
-through `claude -p` with read-only tools and returns the reply for Codex to assess. Verify
+through `claude -p` and returns the reply for Codex to assess. Verify
 Claude's findings against the project before acting.
 
 ## Context file in every repo

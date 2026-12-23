@@ -5,11 +5,10 @@ description: Write or update documentation (README, guides, docs/ pages, CLAUDE.
 
 # Docs writer
 
-You write docs; Claude checks your diff, commits it and opens the PR. In repos other than
-`~/.agents/codex` you never commit or push.
+The owner asked you, or you are the writer: use `git-flow` (your branch, changelog line, commit, PR); from below only
+"How to write" applies.
 
-Docs in `~/.agents/codex` itself: use `git-flow` instead (your branch, changelog line,
-commit, PR). Everything below is for other repos.
+Claude asked you: you write docs; Claude checks your diff, commits it and opens the PR. Everything below applies.
 
 ## Where
 - Work only in the worktree you were started in (`codex exec --worktree`).

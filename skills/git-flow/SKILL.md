@@ -1,13 +1,21 @@
 ---
 name: git-flow
-description: "The owner's git flow for your own repo (~/.agents/codex): branch, commit, changelog, push, PR, cleanup. Use whenever you change files in ~/.agents/codex, or are asked to commit, push or open a PR there. In any other repo, git is read-only for you."
+description: "The owner's git flow: branch, commit, changelog, push, PR, cleanup. Use whenever you change files in any repo, or are asked to commit, push or open a PR."
 ---
 
-# Git flow (only in `~/.agents/codex`)
+# Git flow
 
-Every other repo: read-only git (`log`, `diff`, `show`, `status`, `blame`). No branch,
-commit, checkout, stash, reset, rebase, tag or push there, even though your sandbox would
-allow it.
+For every repo. Outside `~/.agents/codex`, the owner's `github-flow` and `commit-style`
+(`~/.agents/claude/plugins/workflow/skills/<name>/SKILL.md`, or under `~/projects/claude` where `~/.agents/claude` doesn't
+exist) win where they differ, e.g. the ADR number and the PR body. One exception: you never check your own
+work. Wherever they ask Codex for a review, a root cause before a bug fix, or a critique of an ADR draft, ask Claude instead
+(`claude-bridge`) and name it so (`## Claude review`). Claude out of quota: `Claude: skipped (<reason>)` there, and go on.
+
+**Live checkouts** (this repo, the `claude` repo, `nvim`): what's checked out there is in use, so leave them on `main` and
+work in a worktree. Start: `git fetch origin main && git worktree add --no-track -b <type>/<slug> ../<repo>-<slug> origin/main`,
+instead of step 2, then `cd ../<repo>-<slug>` and do every later step there. After the merge, only once the checks under
+"After the owner merges" pass: `git worktree remove ../<repo>-<slug>`, then `git pull --ff-only` in the checkout and
+`git branch -D <type>/<slug>`.
 
 ## Never
 - Commit, push or merge to `main`. Only the owner merges PRs: no `gh pr merge`.
@@ -28,19 +36,18 @@ allow it.
 5. `git add <files>` by name; `git diff --cached --stat` lists only them; then commit with
    a heredoc: `git commit -F - <<'EOF'`.
 6. Fixup or WIP commits: squash before the PR. Tree clean again (step 1), then
-   `git reset --soft $(git merge-base main HEAD)` and commit again.
-7. Before the first push, ask Claude for a review (`claude-bridge`). Claude has no shell,
-   so pipe the diff in: `git diff main...HEAD | claude -p ... "Review this diff ..."`
-   (no secrets in it). Commit each verified fix (step 5) and ask again until a review needs
+   `git reset --soft $(git merge-base origin/main HEAD)` and commit again.
+7. Before the first push, ask Claude for a review (`claude-bridge`). Claude out of quota: write
+   `skipped (<reason>)` under `## Claude review` and go on. Commit each verified fix (step 5) and ask again until a review needs
    no more changes. Then
-   `git diff main...HEAD` must show exactly what you mean to publish.
+   `git diff origin/main...HEAD` must show exactly what you mean to publish.
 8. `git push -u origin <branch>` as a command of its own, never chained with `&&`.
 9. Open the PR without prompts:
    `gh pr create --base main --title "<commit subject>" --body-file - <<'EOF'` with the
    body below, then `gh pr checks <n>`. Give the owner the link and stop.
 
 ## Steps: asked only to push or open a PR
-Stay on the current branch: `git branch --show-current` isn't `main`, `git log main..HEAD`
+Stay on the current branch: `git branch --show-current` isn't `main`, `git log origin/main..HEAD`
 holds the work, and the tree is clean (step 1). Then steps 7-8; step 9 only if a PR was
 asked for and none exists yet (`gh pr view` fails). Unsure which branch: ask the owner.
 
@@ -67,5 +74,5 @@ tree is clean (step 1). Then
 ```
 
 ## Network
-No network in your session: don't retry or work around a failed `git push`/`gh`; give the
+If a session has no network: don't retry or work around a failed `git push`/`gh`; give the
 owner the exact command.

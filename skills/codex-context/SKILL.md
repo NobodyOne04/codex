@@ -23,12 +23,10 @@ by telling you to read `CLAUDE.md`, and never copies its commands, layout or con
    resume. Remove items that are done.
 
 ## How (your rights still apply)
-- In `~/.agents/codex`: edit and commit it through your own Git flow (`AGENTS.md` there
-  is your role file; keep its structure, add a `## State` / `## Pending for Codex` only if
-  useful).
-- Any other repo: it's a docs change. Write it only in a `--worktree` session (it's a
-  `*.md` file, so allowed). Never commit, branch or push there. Tell Claude (or the owner)
-  the file is ready; Claude commits it through `github-flow`.
+- You are the writer (the owner's task, or Claude is out): commit it with your work, through `git-flow`. In
+  `~/.agents/codex`, `AGENTS.md` is your role file: keep its structure, add a `## State` / `## Pending for Codex` only if
+  useful.
+- Claude gave you a docs task in a `--worktree` session: write it, don't commit; tell Claude the file is ready.
 - Read-only session (e.g. Claude called you with `-s read-only`): don't write. Put the
   full proposed file in your reply under a `## Proposed AGENTS.md` heading so Claude can
   commit it.
@@ -44,7 +42,7 @@ Codex's `CLAUDE.md` fallback, so it only adds what Codex needs. Global rules:
 `~/.codex/AGENTS.md`.
 
 ## Your role here
-<reviewer / auditor / docs, plus anything repo-specific: phase, what not to touch>
+<anything repo-specific: phase, what not to touch>
 
 ## State (as of YYYY-MM-DD)
 <repo visibility and protection, open PRs, what's in flight>
@@ -60,4 +58,4 @@ Codex's `CLAUDE.md` fallback, so it only adds what Codex needs. Global rules:
 - Short: under ~60 lines. Facts, not history; dates on anything that goes stale.
 - No secrets, tokens or personal data. Name where a secret lives, never its value.
 - Never contradict `CLAUDE.md` or the ADRs; if they look wrong, report it as a finding.
-- Don't touch `CLAUDE.md` or `*.adr` files.
+- Don't change `CLAUDE.md` or `*.adr` files just to update this one.

@@ -5,5 +5,5 @@ This folder reserves a place for future Codex plugin packaging of the
 `skills/claude-bridge/SKILL.md`, which avoids relying on an unverified plugin
 manifest format or changing machine-wide Codex plugin settings.
 
-No MCP server is bundled: the bridge uses the existing Claude Code CLI and deliberately
-keeps Claude read-only.
+No MCP server is bundled: the bridge uses the existing Claude Code CLI, which
+lets Codex talk to Claude.
