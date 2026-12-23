@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Codex is a full coder in every repo and may contact Claude at any time; the read-only role, the read-only git rule and the limits on the bridge are gone (ADR 0015 in ~/.agents/claude)
 - The repo lives in `~/.agents/codex` (archminimal-setup ADR-0015): `make install` links the skills and re-points links into the old `~/projects/codex`; paths in the instructions and skills follow
 - Skills move from `.agents/skills/` to `skills/` and link into `~/.codex/skills`, so Antigravity (agy) no longer loads Codex's reviewer skills from the shared `~/.agents/skills`; Claude's skills are read in place instead of linked; the active writer can be agy once its merge guard is verified (ADR 0012 in ~/projects/claude); the global `~/.codex/AGENTS.md` gets the same role change by hand, outside this repo
 

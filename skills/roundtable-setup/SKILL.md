@@ -11,7 +11,7 @@ follow it over this skill. If the section is missing, say so and stop: that chec
 it.
 
 ## Your role
-Read-only, as everywhere outside this repo (`AGENTS.md`). You never edit `models.toml`,
+This skill is read-only. You never edit `models.toml`,
 never start or message roundtable, never run a live check yourself. You return findings and
 the exact edits and test messages for Claude (its `roundtable-setup` skill) or the owner to
 apply. Never print secrets: `key = "keyring:…"`/`"env:…"` references are fine, a key value is
